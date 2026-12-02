@@ -1,3 +1,9 @@
+## v7.1.6 (2026-12-02)
+
+### Refactor
+
+- **deps**: update actions/setup-java action to v6.3.0 (#195)
+
 ## v7.1.5 (2026-11-01)
 
 ### Refactor
