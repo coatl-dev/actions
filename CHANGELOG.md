@@ -1,3 +1,9 @@
+## v7.1.7 (2026-12-02)
+
+### Refactor
+
+- **deps**: update astral-sh/setup-uv action to v10.4.1 (#196)
+
 ## v7.1.6 (2026-12-02)
 
 ### Refactor
