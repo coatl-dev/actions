@@ -49,3 +49,11 @@ jobs:
           dry-run: true
           working-directory: incendium/stubs
           python-version: '3.12'
+
+      - name: pypi-upload-provenance-dry-run
+        uses: $/pypi-upload
+        with:
+          dry-run: true
+          provenance: true
+          working-directory: incendium/stubs
+          python-version: '3.12'
