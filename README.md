@@ -241,12 +241,36 @@ GitHub action to build and upload your Python distribution packages to PyPI
   Defaults to `'https://upload.pypi.org/legacy/'`. Optional.
 - `username` (`string`): The username to authenticate to the repository (package
   index) as. Defaults to `'__token__'`. Optional.
-- `password` (`secret`): The password to authenticate to the repository (package
-  index) with. This can also be a token. Required.
+- `password` (`secret`): Password or token to authenticate to the repository
+  (package index). Required for token-based uploads; not used with provenance.
+- `provenance` (`boolean`): Publish with PyPI provenance using GitHub Trusted
+  Publishing. Only supported by PyPI and TestPyPI. Defaults to `false`.
 - `working-directory` (`string`): The directory to run the action in.
   Optional. Defaults to `github.workspace`.
 
+To publish with provenance, configure the repository as a trusted publisher on
+PyPI or TestPyPI, grant the publishing job `id-token: write`, and set
+`provenance: true`.
+
 **Example:**
+
+```yml
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+      - name: Upload Python package to PyPI with provenance
+        uses: coatl-dev/actions/pypi-upload@v7.1.7
+        with:
+          provenance: true
+```
+
+For token-based uploads without provenance:
 
 ```yml
     - name: Upload Python package to PyPI

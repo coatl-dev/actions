@@ -38,6 +38,12 @@ inputs:
       build it and check it.
     required: false
     default: 'false'
+  provenance:
+    description: >-
+      Publish with PyPI provenance using GitHub Trusted Publishing. Only
+      supported by PyPI and TestPyPI.
+    required: false
+    default: 'false'
 
 runs:
   using: composite
@@ -59,7 +65,7 @@ runs:
         TWINE_PASSWORD: ${{ inputs.password }}
         TWINE_REPOSITORY_URL: ${{ inputs.url }}
         TWINE_CHECK: ${{ inputs.check }}
-        DRY_RUN: ${{ inputs.dry-run }}
+        DRY_RUN: ${{ inputs.provenance == 'true' || inputs.dry-run == 'true' }}
         JYTHON_VERSION: ${{ inputs.python-version }}
         PYTHON_VERSION: ${{ inputs.python-version }}
       run: |
@@ -74,3 +80,10 @@ runs:
           --env "PYTHON_VERSION=${PYTHON_VERSION}" \
           --volume ${{ github.workspace }}://github/workspace \
           coatl-dev-pypi-upload:${PYTHON_VERSION}
+
+    - if: ${{ inputs.provenance == 'true' && inputs.dry-run != 'true' }}
+      uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # release/v1
+      with:
+        repository-url: ${{ inputs.url }}
+        packages-dir: ${{ inputs.working-directory }}/dist
+        attestations: true
