@@ -1,3 +1,9 @@
+## v7.2.0 (2026-12-25)
+
+### Feat
+
+- **pypi-upload**: add trusted publishing provenance (#199)
+
 ## v7.1.7 (2026-12-02)
 
 ### Refactor
